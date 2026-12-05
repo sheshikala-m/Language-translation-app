@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <title>Lingua - Translation, made clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Lingua home">
+      <span class="brand-mark" aria-hidden="true">あ</span>
+      <span>lingua</span>
+    </a>
+    <span class="topbar-note">Words travel well.</span>
+  </header>
+
+  <main class="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> YOUR WORDS, ANYWHERE</p>
+      <h1 id="page-title">Say it in<br><span>another language.</span></h1>
+      <p class="intro-copy">A little clarity goes a long way. Translate a thought and keep the conversation moving.</p>
+    </section>
+
+    <section class="translator" aria-label="Translator">
+      <div class="language-bar">
+        <label class="language-choice">
+          <span class="sr-only">Translate from</span>
+          <select id="source-language" aria-label="Translate from">
+            {% for code, name in languages.items() %}
+            <option value="{{ code }}" {% if code == 'en' %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button class="swap-button icon-button" id="swap-button" type="button" title="Swap languages" aria-label="Swap languages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3-3m3 3-3 3M17 17H5m0 0 3 3m-3-3 3-3"/></svg>
+        </button>
+        <label class="language-choice target-choice">
+          <span class="sr-only">Translate to</span>
+          <select id="target-language" aria-label="Translate to">
+            {% for code, name in languages.items() if code != 'auto' %}
+            <option value="{{ code }}" {% if code == 'te' %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <div class="panels">
+        <section class="text-panel input-panel" aria-label="Text to translate">
+          <textarea id="source-text" maxlength="5000" placeholder="Type something to translate..." aria-label="Text to translate"></textarea>
+          <div class="panel-footer">
+            <span class="char-count" id="char-count">0 / 5,000</span>
+            <button class="icon-button speak-source" id="speak-source" type="button" title="Listen to source text" aria-label="Listen to source text" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+            </button>
+          </div>
+        </section>
+        <section class="text-panel output-panel" aria-label="Translation">
+          <div class="translation-output is-placeholder" id="translation-output" aria-live="polite">Your translation will appear here</div>
+          <div class="panel-footer output-footer">
+            <span class="status-message" id="status-message" role="status"></span>
+            <div class="output-actions">
+              <button class="icon-button" id="speak-target" type="button" title="Listen to translation" aria-label="Listen to translation" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+              </button>
+              <button class="icon-button" id="copy-button" type="button" title="Copy translation" aria-label="Copy translation" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="action-row">
+        <button class="clear-button" id="clear-button" type="button">Clear</button>
+        <button class="translate-button" id="translate-button" type="button">
+          <span class="button-label">Translate</span>
+          <span class="spinner" aria-hidden="true"></span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <p class="fine-print">Translations powered by Google Translate.</p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
